@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prosunto Biswas Karate Academy — Rajshahi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121417;
+    --bg-alt:#191c20;
+    --bg-raised:#20242a;
+    --line:#2b2f36;
+    --text:#ECE8E0;
+    --text-muted:#9A968E;
+    --crimson:#C1272D;
+    --crimson-dim:#7d1a1e;
+    --gold:#C9A24B;
+    --belt-white:#F5F1E8;
+    --belt-yellow:#E3B23C;
+    --belt-orange:#D9722B;
+    --belt-green:#4C7A5A;
+    --belt-blue:#2E5C8A;
+    --belt-purple:#6B4C7A;
+    --belt-brown:#6B4226;
+    --belt-black:#1A1A1A;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  .bn{font-family:'Noto Sans Bengali','Inter',sans-serif;}
+  h1,h2,h3,.display{
+    font-family:'Oswald',sans-serif;
+    text-transform:uppercase;
+    letter-spacing:0.02em;
+    font-weight:600;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px;}
+  section{padding:96px 0;}
+  @media(max-width:640px){ section{padding:64px 0;} }
+
+  /* Belt bar — signature divider used across the page */
+  .belt-bar{display:flex;height:8px;width:100%;}
+  .belt-bar span{flex:1;}
+  .belt-bar .white{background:var(--belt-white);}
+  .belt-bar .yellow{background:var(--belt-yellow);}
+  .belt-bar .orange{background:var(--belt-orange);}
+  .belt-bar .green{background:var(--belt-green);}
+  .belt-bar .blue{background:var(--belt-blue);}
+  .belt-bar .purple{background:var(--belt-purple);}
+  .belt-bar .brown{background:var(--belt-brown);}
+  .belt-bar .black{background:var(--belt-black);}
+
+  /* Nav */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(18,20,23,0.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex;align-items:center;justify-content:space-between;height:76px;}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;letter-spacing:0.03em;}
+  .logo .mark{width:34px;height:34px;border:2px solid var(--crimson);border-radius:2px;display:flex;align-items:center;justify-content:center;font-family:'Oswald';font-size:14px;color:var(--crimson);transform:rotate(45deg);}
+  .logo .mark span{transform:rotate(-45deg);}
+  .navlinks{display:flex;gap:34px;font-size:14px;font-weight:500;color:var(--text-muted);}
+  .navlinks a:hover{color:var(--text);}
+  .cta-btn{
+    background:var(--crimson);color:#fff;padding:11px 22px;font-weight:600;
+    font-size:14px;border-radius:2px;border:1px solid var(--crimson);
+    transition:all .2s ease;letter-spacing:0.01em;
+  }
+  .cta-btn:hover{background:transparent;color:var(--crimson);}
+  .cta-btn.ghost{background:transparent;color:var(--text);border-color:var(--line);}
+  .cta-btn.ghost:hover{border-color:var(--gold);color:var(--gold);}
+  @media(max-width:800px){ .navlinks{display:none;} }
+
+  /* Hero */
+  .hero{
+    position:relative;
+    padding:0;
+    min-height:88vh;
+    display:flex;align-items:flex-end;
+    background:
+      linear-gradient(180deg, rgba(18,20,23,0.55) 0%, rgba(18,20,23,0.72) 45%, var(--bg) 96%),
+      url('https://images.unsplash.com/photo-1525198104776-f6e8a873f9b7?fm=jpg&q=80&w=1600&auto=format&fit=crop') center 20%/cover no-repeat;
+    border-bottom:1px solid var(--line);
+  }
+  .hero-inner{
+    width:100%;padding:120px 24px 72px;max-width:1120px;margin:0 auto;
+    position:relative;z-index:2;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono',monospace;font-size:12.5px;letter-spacing:0.12em;
+    color:var(--gold);text-transform:uppercase;margin-bottom:22px;
+  }
+  .eyebrow::before{content:'';width:22px;height:1px;background:var(--gold);}
+  .hero h1{
+    font-size:clamp(40px,7vw,84px);line-height:0.98;color:var(--text);
+    max-width:900px;
+  }
+  .hero h1 .accent{color:var(--crimson);}
+  .hero p.lede{
+    margin-top:26px;max-width:560px;color:var(--text-muted);
+    font-size:17px;
+  }
+  .hero .actions{display:flex;gap:16px;margin-top:38px;flex-wrap:wrap;}
+  .hero-stats{
+    display:flex;gap:0;margin-top:64px;border-top:1px solid var(--line);padding-top:28px;
+    max-width:720px;flex-wrap:wrap;
+  }
+  .hero-stats .stat{padding-right:44px;margin-right:44px;border-right:1px solid var(--line);}
+  .hero-stats .stat:last-child{border-right:none;}
+  .hero-stats .num{font-family:'JetBrains Mono',monospace;font-size:30px;color:var(--gold);font-weight:600;}
+  .hero-stats .label{font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;}
+
+  /* Section headers */
+  .sec-head{margin-bottom:52px;max-width:640px;}
+  .sec-head .tag{font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--crimson);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:14px;display:block;}
+  .sec-head h2{font-size:clamp(28px,4vw,44px);color:var(--text);}
+  .sec-head p{color:var(--text-muted);margin-top:16px;font-size:15.5px;max-width:520px;}
+
+  /* About / Coach */
+  .about-grid{display:grid;grid-template-columns:0.85fr 1.15fr;gap:64px;align-items:center;}
+  @media(max-width:800px){.about-grid{grid-template-columns:1fr;gap:40px;}}
+  .coach-frame{
+    aspect-ratio:4/5;background:linear-gradient(160deg,#23272d,#171a1e);
+    border:1px solid var(--line);border-radius:2px;position:relative;overflow:hidden;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .coach-frame::after{
+    content:'';position:absolute;bottom:16px;color:var(--text-muted);
+    font-family:'JetBrains Mono';font-size:9.5px;letter-spacing:0.08em;opacity:0.6;
+  }
+  /*.coach-frame .corner{position:absolute;width:26px;height:26px;border:2px solid var(--gold);opacity:0.7;}
+  .coach-frame .tl{top:16px;left:16px;border-right:none;border-bottom:none;}
+  .coach-frame .br{bottom:16px;right:16px;border-left:none;border-top:none;}*/
+  .about-copy h3{font-size:26px;margin-bottom:6px;color:var(--text);}
+  .about-copy .role{color:var(--gold);font-family:'JetBrains Mono';font-size:13px;letter-spacing:0.06em;margin-bottom:22px;}
+  .about-copy p{color:var(--text-muted);margin-bottom:16px;font-size:15.5px;}
+  .credo-list{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px;}
+  .credo-list li{display:flex;gap:12px;font-size:14.5px;color:var(--text);}
+  .credo-list li::before{content:'▸';color:var(--crimson);}
+
+  /* Programs */
+  .prog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media(max-width:800px){.prog-grid{grid-template-columns:1fr;}}
+  .prog-card{background:var(--bg-alt);padding:38px 32px;transition:background .2s ease;}
+  .prog-card:hover{background:var(--bg-raised);}
+  .prog-card .idx{font-family:'JetBrains Mono';color:var(--crimson);font-size:13px;margin-bottom:20px;display:block;}
+  .prog-card h3{font-size:20px;color:var(--text);margin-bottom:12px;}
+  .prog-card p{color:var(--text-muted);font-size:14.5px;margin-bottom:20px;}
+  .prog-meta{display:flex;justify-content:space-between;font-size:12.5px;color:var(--gold);font-family:'JetBrains Mono';border-top:1px solid var(--line);padding-top:14px;}
+
+  /* Curriculum / belt progression — SIGNATURE section */
+  .curriculum{background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .belt-track{position:relative;padding-top:20px;}
+  .belt-row{display:grid;grid-template-columns:140px 1fr;gap:0;align-items:stretch;border-top:1px solid var(--line);}
+  .belt-row:last-child{border-bottom:1px solid var(--line);}
+  .belt-swatch{display:flex;align-items:center;gap:12px;padding:22px 20px;}
+  .belt-swatch .chip{width:34px;height:12px;border-radius:1px;flex-shrink:0;}
+  .belt-swatch .name{font-family:'JetBrains Mono';font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;}
+  .belt-detail{padding:22px 24px 22px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;}
+  .belt-detail h4{font-family:'Oswald';font-size:17px;color:var(--text);text-transform:none;letter-spacing:0;font-weight:500;}
+  .belt-detail span.dur{font-family:'JetBrains Mono';font-size:12px;color:var(--text-muted);}
+  @media(max-width:640px){ .belt-row{grid-template-columns:1fr;} .belt-swatch{padding-bottom:6px;} .belt-detail{padding:0 20px 20px;} }
+
+  /* Testimonials */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;}
+  @media(max-width:800px){.test-grid{grid-template-columns:1fr;}}
+  .test-card{border:1px solid var(--line);padding:28px;background:var(--bg-alt);}
+  .test-card .quote{font-size:15px;color:var(--text);margin-bottom:20px;}
+  .test-card .who{font-family:'JetBrains Mono';font-size:12px;color:var(--gold);}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+  @media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr);}}
+  .gallery .g-item{aspect-ratio:1;background:linear-gradient(150deg,#23272d,#16181b);display:flex;align-items:center;justify-content:center;color:var(--text-muted);font-family:'JetBrains Mono';font-size:11px;letter-spacing:0.06em;}
+
+  /* Enrollment / Contact */
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;}
+  @media(max-width:800px){.contact-grid{grid-template-columns:1fr;gap:44px;}}
+  .info-row{display:flex;gap:16px;padding:18px 0;border-top:1px solid var(--line);}
+  .info-row:last-child{border-bottom:1px solid var(--line);}
+  .info-row .k{font-family:'JetBrains Mono';font-size:12px;color:var(--gold);width:110px;flex-shrink:0;text-transform:uppercase;letter-spacing:0.05em;padding-top:2px;}
+  .info-row .v{color:var(--text);font-size:15px;}
+  .info-row .v small{display:block;color:var(--text-muted);font-size:12.5px;margin-top:3px;}
+  form{display:flex;flex-direction:column;gap:16px;}
+  .field label{font-size:12.5px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:8px;display:block;font-family:'JetBrains Mono';}
+  .field input,.field select,.field textarea{
+    width:100%;background:var(--bg-alt);border:1px solid var(--line);color:var(--text);
+    padding:13px 14px;font-family:'Inter';font-size:14.5px;border-radius:2px;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:var(--gold);}
+  form .submit{margin-top:8px;}
+
+  footer{border-top:1px solid var(--line);padding:44px 0;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+  .foot-grid .fmark{font-family:'Oswald';font-size:15px;letter-spacing:0.03em;}
+  .foot-links{display:flex;gap:24px;font-size:13px;color:var(--text-muted);}
+  .foot-note{font-size:12px;color:var(--text-muted);margin-top:18px;font-family:'JetBrains Mono';}
+
+  /* ===== Belt progress bar — signature scroll element ===== */
+  .belt-progress{
+    position:fixed;top:0;left:0;width:100%;height:5px;z-index:100;
+    display:flex;background:rgba(0,0,0,0.35);
+  }
+  .belt-progress span{
+    flex:1;transform:scaleY(0.25);transform-origin:center;opacity:0.25;
+    transition:transform .5s cubic-bezier(.16,1,.3,1), opacity .5s ease;
+  }
+  .belt-progress span.lit{transform:scaleY(1);opacity:1;}
+  .belt-progress .white{background:var(--belt-white);}
+  .belt-progress .yellow{background:var(--belt-yellow);}
+  .belt-progress .orange{background:var(--belt-orange);}
+  .belt-progress .green{background:var(--belt-green);}
+  .belt-progress .blue{background:var(--belt-blue);}
+  .belt-progress .purple{background:var(--belt-purple);}
+  .belt-progress .brown{background:var(--belt-brown);}
+  .belt-progress .black{background:var(--belt-black);border-right:none;}
+
+  /* ===== Scroll reveal ===== */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.16,1,.3,1), transform .7s cubic-bezier(.16,1,.3,1);}
+  .rv.in{opacity:1;transform:translateY(0);}
+  .rv-stagger.in > *{transition-delay:calc(var(--i,0) * 70ms);}
+
+  /* ===== Hero motion ===== */
+  .hero{background-size:112% auto;}
+  .hero.kb{animation:kenburns 22s ease-in-out infinite alternate;}
+  @keyframes kenburns{
+    0%{background-size:112% auto;background-position:center 18%;}
+    100%{background-size:126% auto;background-position:center 26%;}
+  }
+  .hero h1 span{
+    display:inline-block;opacity:0;transform:translateY(22px) rotate(0.5deg);
+    animation:riseIn .8s cubic-bezier(.16,1,.3,1) forwards;
+  }
+  .hero .eyebrow{opacity:0;animation:riseIn .6s cubic-bezier(.16,1,.3,1) forwards;animation-delay:.05s;}
+  .hero p.lede{opacity:0;animation:riseIn .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:.55s;}
+  .hero .actions{opacity:0;animation:riseIn .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:.68s;}
+  .hero-stats{opacity:0;animation:riseIn .7s cubic-bezier(.16,1,.3,1) forwards;animation-delay:.8s;}
+  @keyframes riseIn{to{opacity:1;transform:translateY(0) rotate(0);}}
+
+  .cta-btn{position:relative;overflow:hidden;}
+  .cta-btn::after{
+    content:'';position:absolute;inset:0;background:rgba(255,255,255,0.18);
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  .cta-btn:hover::after{transform:scaleX(1);}
+  .cta-btn span, .cta-btn{position:relative;z-index:1;}
+
+  /* ===== Card hover lift ===== */
+  .prog-card, .test-card{transition:transform .35s cubic-bezier(.16,1,.3,1), background .2s ease, box-shadow .35s ease;}
+  .prog-card:hover{transform:translateY(-6px);box-shadow:0 18px 34px -18px rgba(0,0,0,0.55);}
+  .test-card:hover{transform:translateY(-6px);border-color:var(--gold);box-shadow:0 18px 34px -18px rgba(0,0,0,0.55);}
+  .prog-card .idx{transition:color .3s ease, transform .3s ease;}
+  .prog-card:hover .idx{color:var(--gold);transform:translateX(2px);}
+
+  /* ===== Belt curriculum row reveal + hover ===== */
+  .belt-row{transition:background .25s ease;}
+  .belt-row:hover{background:var(--bg-raised);}
+  .belt-row:hover .chip{transform:scaleX(1.25);}
+  .chip{transition:transform .3s cubic-bezier(.34,1.56,.64,1);transform-origin:left;}
+
+  /* ===== Gallery hover ===== */
+  .gallery .g-item{overflow:hidden;position:relative;}
+  .gallery .g-item img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.16,1,.3,1), filter .6s ease;filter:saturate(0.85) brightness(0.92);}
+  .gallery .g-item:hover img{transform:scale(1.09);filter:saturate(1.05) brightness(1);}
+
+  /* ===== Coach frame subtle motion ===== */
+  .coach-frame img{transition:transform .6s cubic-bezier(.16,1,.3,1);}
+  .about-grid:hover .coach-frame img{transform:scale(1.03);}
+  .coach-frame .corner{transition:width .4s ease, height .4s ease;}
+  .about-grid:hover .corner{width:34px;height:34px;}
+
+  /* ===== Header on scroll ===== */
+  header{transition:box-shadow .3s ease, background .3s ease;}
+  header.scrolled{box-shadow:0 8px 24px -12px rgba(0,0,0,0.6);}
+
+  /* ===== Nav link underline ===== */
+  .navlinks a{position:relative;padding-bottom:2px;}
+  .navlinks a::after{content:'';position:absolute;left:0;bottom:-3px;width:0;height:1px;background:var(--gold);transition:width .3s ease;}
+  .navlinks a:hover::after{width:100%;}
+
+  /* ===== Counter numerals ===== */
+  .hero-stats .num{font-variant-numeric:tabular-nums;}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    .hero.kb{animation:none;}
+    .hero h1 span, .hero .eyebrow, .hero p.lede, .hero .actions, .hero-stats{animation:none;opacity:1;transform:none;}
+    .rv{opacity:1;transform:none;transition:none;}
+    .belt-progress span{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="belt-progress" id="beltProgress">
+  <span class="white"></span><span class="yellow"></span><span class="orange"></span><span class="green"></span>
+  <span class="blue"></span><span class="purple"></span><span class="brown"></span><span class="black"></span>
+</div>
+
+<header id="siteHeader">
+  <nav class="wrap">
+    <div class="logo"><div class="mark"><span>合</span></div>Prosunto Biswas Karate</div>
+    <div class="navlinks">
+      <a href="#about" data-bn="কোচ">Coach</a>
+      <a href="#programs" data-bn="প্রোগ্রাম">Programs</a>
+      <a href="#curriculum" data-bn="কারিকুলাম">Curriculum</a>
+      <a href="#gallery" data-bn="গ্যালারি">Gallery</a>
+      <a href="#contact" data-bn="যোগাযোগ">Contact</a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button id="langToggle" class="cta-btn ghost" style="padding:9px 16px;font-size:13px;cursor:pointer;" aria-pressed="false">বাংলা</button>
+      <a href="#contact" class="cta-btn" data-bn="ভর্তি হন">Enroll Now</a>
+    </div>
+  </nav>
+</header>
+
+<div class="belt-bar">
+  <span class="white"></span><span class="yellow"></span><span class="orange"></span><span class="green"></span>
+  <span class="blue"></span><span class="purple"></span><span class="brown"></span><span class="black"></span>
+</div>
+
+<section class="hero kb">
+  <div class="hero-inner">
+    <span class="eyebrow" data-bn="রাজশাহী, বাংলাদেশ · প্রতিষ্ঠিত ২০১৯">Rajshahi, Bangladesh · Est. 2019</span>
+    <h1><span style="animation-delay:.12s" data-bn="শৃঙ্খলা">Discipline</span><br><span style="animation-delay:.22s" data-bn="গড়ে ওঠে এক এক">built one</span> <span class="accent" style="animation-delay:.32s" data-bn="বেল্টে।">belt</span> <span style="animation-delay:.4s" data-bn="।">at a time.</span></h1>
+    <p class="lede" data-bn="ছেলেমেয়ে ও প্রাপ্তবয়স্কদের জন্য জাতীয় মানের প্রতিযোগিতামূলক কারাতে প্রশিক্ষণ — নেতৃত্বে আছেন প্রসন্ত বিশ্বাস, জাতীয় কারাতে চ্যাম্পিয়ন ও সার্টিফাইড instructor।">National-level competitive karate coaching for kids, teens, and adults — led by Prosunto Biswas, national karate champion and certified instructor.</p>
+    <div class="actions">
+      <a href="#contact" class="cta-btn" data-bn="ট্রায়াল ক্লাস বুক করুন">Book a Trial Class</a>
+      <a href="#programs" class="cta-btn ghost" data-bn="প্রোগ্রাম দেখুন">View Programs</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="num" data-count="7" data-suffix="+">0</div><div class="label" data-bn="বছরের কোচিং">Years Coaching</div></div>
+      <div class="stat"><div class="num" data-count="340" data-suffix="+">0</div><div class="label" data-bn="প্রশিক্ষিত শিক্ষার্থী">Students Trained</div></div>
+      <div class="stat"><div class="num" data-count="28" data-suffix="">0</div><div class="label" data-bn="পদক জয়ী">Medals Won</div></div>
+      <div class="stat"><div class="num" data-count="5.5" data-suffix="K">0</div><div class="label" data-bn="কমিউনিটি ফলোয়ার">Community Followers</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid rv">
+    <div class="coach-frame">
+      <div class="corner tl"></div><div class="corner br"></div>
+      <img style="width: 100%; height: 100%; object-fit:cover;" src="prosunto_biswas_photo_flipped_clean.jpg" alt="Coach Prosunto Biswas">
+
+    </div>
+    <div class="about-copy">
+      <span class="role" data-bn="প্রধান কোচ">HEAD COACH</span>
+      <h3>Prosunto Biswas</h3>
+      <p data-bn="৭ বছরের প্রতিযোগিতামূলক কারাতে অভিজ্ঞতা, রাজশাহী জেলার প্রতিনিধিত্ব করেছেন বাংলাদেশজুড়ে জাতীয় টুর্নামেন্টে। প্রসন্ত বাংলাদেশ কারাতে-ডো ফেডারেশনের অধীনে প্রশিক্ষিত এবং ২য়-ডান ব্ল্যাক বেল্টধারী।">7 years of competitive karate experience, representing Rajshahi district at national tournaments across Bangladesh. Prosunto trained under the Bangladesh Karate-Do Federation and holds a 2nd-degree black belt.</p>
+      <p data-bn="একজন সত্যিকারের কোচ তোমাকে সামনের দিকে এগিয়ে নিয়ে যাবে — এই বিশ্বাসেই গড়া প্রতিটি ক্লাস: টেকনিক্যাল নির্ভুলতা, বাস্তব আত্মরক্ষা, আর চাপের মুখে প্রতিযোগিতা করার মানসিক শৃঙ্খলা।">একজন সত্যিকারের কোচ তোমাকে সামনের দিকে এগিয়ে নিয়ে যাবে — that belief shapes every class here: technical precision, real self-defense, and the mental discipline to compete under pressure.</p>
+      <ul class="credo-list">
+        <li data-bn="ফেডারেশন-সার্টিফাইড instructor">Federation-certified instructor</li>
+        <li data-bn="বয়স-ভিত্তিক ক্লাস কাঠামো (৬+)">Age-specific class structure (6+)</li>
+        <li data-bn="টুর্নামেন্ট প্রস্তুতি ট্র্যাক">Tournament preparation track</li>
+        <li data-bn="নারীদের self-defense ব্যাচও আছে">Women's self-defense batches available</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="programs" style="background:var(--bg-alt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag" data-bn="প্রোগ্রাম">Programs</span>
+      <h2 data-bn="প্রতিটি বয়স ও লক্ষ্যের জন্য প্রশিক্ষণ">Training for every age &amp; goal</h2>
+      <p data-bn="চারটি ট্র্যাক, একটি ডোজো। প্রতিটি ব্যাচ চলে একটি কাঠামোবদ্ধ বেল্ট কারিকুলামে, নিয়মিত গ্রেডিং সহ।">Four tracks, one dojo. Every batch runs on a structured belt curriculum with regular grading.</p>
+    </div>
+  </div>
+  <div class="prog-grid rv rv-stagger">
+    <div class="prog-card" style="--i:0">
+      <span class="idx">01</span>
+      <h3 data-bn="লিটল চ্যাম্পস">Little Champs</h3>
+      <p data-bn="বয়স ৬–১০। খেলা ও ড্রিলের মাধ্যমে সমন্বয়, শৃঙ্খলা এবং কারাতের বেসিক।">Ages 6–10. Coordination, discipline, and karate basics through games and drills.</p>
+      <div class="prog-meta"><span data-bn="সপ্তাহে ৩x">3x / week</span><span data-bn="৪৫ মিনিট">45 min</span></div>
+    </div>
+    <div class="prog-card" style="--i:1">
+      <span class="idx">02</span>
+      <h3 data-bn="টিন কম্পিটিটিভ">Teen Competitive</h3>
+      <p data-bn="বয়স ১১–১৭। কাতা ও কুমিতে ফান্ডামেন্টাল, জেলা/জাতীয় টুর্নামেন্টের পথ সহ।">Ages 11–17. Kata and kumite fundamentals, with a path into district/national tournaments.</p>
+      <div class="prog-meta"><span data-bn="সপ্তাহে ৪x">4x / week</span><span data-bn="৬০ মিনিট">60 min</span></div>
+    </div>
+    <div class="prog-card" style="--i:2">
+      <span class="idx">03</span>
+      <h3 data-bn="অ্যাডাল্ট সেলফ-ডিফেন্স">Adult Self-Defense</h3>
+      <p data-bn="১৮+। বাস্তব স্ট্রাইকিং, এস্কেপ, এবং সিচুয়েশনাল অ্যাওয়ারনেস — প্রতিযোগিতা বাধ্যতামূলক নয়।">18+. Practical striking, escapes, and situational awareness — no competition required.</p>
+      <div class="prog-meta"><span data-bn="সপ্তাহে ২x">2x / week</span><span data-bn="৫০ মিনিট">50 min</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum" class="curriculum">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag" data-bn="কারিকুলাম">Curriculum</span>
+      <h2 data-bn="বেল্ট পথ">The belt path</h2>
+      <p data-bn="প্রতিটি শিক্ষার্থী আটটি র‍্যাঙ্কের মধ্য দিয়ে এগিয়ে যায়। প্রতি ৩ মাসে গ্রেডিং হয়, কাতা, কুমিতে ও শৃঙ্খলার ভিত্তিতে বিচার করা হয়।">Every student progresses through eight ranks. Grading happens every 3 months, judged on kata, kumite, and discipline.</p>
+    </div>
+  </div>
+  <div class="wrap belt-track rv rv-stagger">
+    <div class="belt-row" style="--i:0">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-white);"></span><span class="name" data-bn="১০ম কিউ">10th Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="সাদা বেল্ট — ফাউন্ডেশন">White Belt — Foundation</h4><span class="dur" data-bn="৬ সপ্তাহ">6 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:1">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-yellow);"></span><span class="name" data-bn="৯ম কিউ">9th Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="হলুদ বেল্ট — বেসিক স্ট্যান্স">Yellow Belt — Basic Stances</h4><span class="dur" data-bn="৮ সপ্তাহ">8 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:2">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-orange);"></span><span class="name" data-bn="৮ম কিউ">8th Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="কমলা বেল্ট — কাতা I">Orange Belt — Kata I</h4><span class="dur" data-bn="১০ সপ্তাহ">10 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:3">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-green);"></span><span class="name" data-bn="৬ষ্ঠ কিউ">6th Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="সবুজ বেল্ট — কুমিতে বেসিক">Green Belt — Kumite Basics</h4><span class="dur" data-bn="১২ সপ্তাহ">12 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:4">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-blue);"></span><span class="name" data-bn="৪র্থ কিউ">4th Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="নীল বেল্ট — অ্যাডভান্সড কম্বিনেশন">Blue Belt — Advanced Combinations</h4><span class="dur" data-bn="১২ সপ্তাহ">12 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:5">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-purple);"></span><span class="name" data-bn="৩য় কিউ">3rd Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="বেগুনি বেল্ট — টুর্নামেন্ট প্রস্তুতি">Purple Belt — Tournament Prep</h4><span class="dur" data-bn="১৪ সপ্তাহ">14 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:6">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-brown);"></span><span class="name" data-bn="১ম কিউ">1st Kyu</span></div>
+      <div class="belt-detail"><h4 data-bn="বাদামী বেল্ট — প্রি-ড্যান">Brown Belt — Pre-Dan</h4><span class="dur" data-bn="১৬ সপ্তাহ">16 weeks</span></div>
+    </div>
+    <div class="belt-row" style="--i:7">
+      <div class="belt-swatch"><span class="chip" style="background:var(--belt-black);border:1px solid #444;"></span><span class="name" data-bn="১ম ড্যান">1st Dan</span></div>
+      <div class="belt-detail"><h4 data-bn="ব্ল্যাক বেল্ট — সার্টিফাইড">Black Belt — Certified</h4><span class="dur" data-bn="৫২ সপ্তাহ">52 weeks</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag" data-bn="মতামত">Testimonials</span>
+      <h2 data-bn="অভিভাবক ও শিক্ষার্থীরা যা বলেন">What parents &amp; students say</h2>
+    </div>
+    <div class="test-grid rv rv-stagger">
+      <div class="test-card" style="--i:0">
+        <p class="quote" data-bn="আমার ছেলে স্কুলে খুব লাজুক ছিল। ছয় মাসের ট্রেনিংয়ে ওর ফোকাস আর আত্মবিশ্বাস পুরোপুরি বদলে গেছে — এখন শুক্রবারের অপেক্ষায় থাকে।">"My son used to be shy at school. Six months into training, his focus and confidence changed completely — and he actually looks forward to Fridays now."</p>
+        <div class="who" data-bn="— ফাতেমা আক্তার, ২০২৩ থেকে অভিভাবক">— Fatema Akter, Parent since 2023</div>
+      </div>
+      <div class="test-card" style="--i:1">
+        <p class="quote" data-bn="কোচ প্রসন্তর কুমিতে ড্রিল আমাকে জেলা চ্যাম্পিয়নশিপের জন্য প্রস্তুত করেছে। প্রথম টুর্নামেন্টেই ২য় হয়েছি।">"Coach Prosunto's kumite drills got me ready for the district championship. I placed 2nd in my first tournament ever."</p>
+        <div class="who" data-bn="— রাকিব হাসান, সবুজ বেল্ট">— Rakib Hasan, Green Belt</div>
+      </div>
+      <div class="test-card" style="--i:2">
+        <p class="quote" data-bn="পরিচ্ছন্ন, শৃঙ্খলাবদ্ধ ডোজো, আর কোচ সত্যিই প্রতিটি শিক্ষার্থীর অগ্রগতি ট্র্যাক করেন। প্রতিটি টাকা সার্থক।">"Clean, disciplined dojo and the coach genuinely tracks every student's progress. Worth every taka."</p>
+        <div class="who" data-bn="— নুসরাত জাহান, রাজশাহী">— Nusrat Jahan, Rajshahi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery" style="padding-bottom:0;">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="tag" data-bn="গ্যালারি">Gallery</span>
+      <h2 data-bn="ম্যাট থেকে">From the mat</h2>
+    </div>
+  </div>
+  <div class="gallery rv rv-stagger">
+    <div class="g-item" style="--i:0"><img src="images (1).jpeg" alt="Student practicing a high kick"></div>
+    <div class="g-item" style="--i:1"><img src="images (2).jpeg" alt="Two young students smiling together"></div>
+    <div class="g-item" style="--i:2"><img src="images (3).jpeg" alt="Group of students with yellow belts"></div>
+    <div class="g-item" style="--i:3"><img src="images (4).jpeg" alt="Student in training stance"></div>
+    <div class="g-item" style="--i:4"><img src="images (5).jpeg" alt="Students practicing punches"></div>
+    <div class="g-item" style="--i:5"><img src="images (1).jpeg" alt="Students at the dojo"></div>
+    <div class="g-item" style="--i:6"><img src="images (2).jpeg" alt="Student mid-kick"></div>
+    <div class="g-item" style="--i:7"><img src="images (4).jpeg" alt="Training session"></div>
+  </div>
+</section>
+
+<section id="contact" style="background:var(--bg-alt);border-top:1px solid var(--line);margin-top:96px;">
+  <div class="wrap contact-grid rv">
+    <div>
+      <div class="sec-head" style="margin-bottom:32px;">
+        <span class="tag" data-bn="ভর্তি">Enroll</span>
+        <h2 data-bn="তোমার ট্রায়াল ক্লাস শুরু করো">Start your trial class</h2>
+        <p data-bn="ফর্ম পূরণ করো, আমরা একদিনের মধ্যে কল করব — অথবা সরাসরি যোগাযোগ করো।">Fill the form and we'll call you back within a day, or reach out directly.</p>
+      </div>
+      <div class="info-row"><div class="k" data-bn="ডোজো">Dojo</div><div class="v">Prosunto Biswas Karate Academy<small>Shaheb Bazar, Rajshahi</small></div></div>
+      <div class="info-row"><div class="k" data-bn="ফোন">Phone</div><div class="v">+880 1XXX-XXXXXX<small data-bn="WhatsApp এ পাওয়া যাবে">WhatsApp available</small></div></div>
+      <div class="info-row"><div class="k" data-bn="সময়">Timing</div><div class="v" data-bn="শনি–বৃহস্পতি · বিকেল ৫:০০ – রাত ৮:০০">Sat–Thu · 5:00 PM – 8:00 PM</div></div>
+      <div class="info-row"><div class="k" data-bn="সোশ্যাল">Social</div><div class="v">facebook.com/prosunto.biswas<small data-bn="৫.৫K ফলোয়ার">5.5K followers</small></div></div>
+    </div>
+    <form>
+      <div class="field"><label data-bn="পুরো নাম">Full Name</label><input type="text" placeholder="Student's name" data-bn-ph="শিক্ষার্থীর নাম"></div>
+      <div class="field"><label data-bn="বয়স">Age</label><input type="number" placeholder="Student's age" data-bn-ph="শিক্ষার্থীর বয়স"></div>
+      <div class="field"><label data-bn="ফোন / WhatsApp">Phone / WhatsApp</label><input type="tel" placeholder="01XXXXXXXXX" data-bn-ph="01XXXXXXXXX"></div>
+      <div class="field">
+        <label data-bn="আগ্রহের প্রোগ্রাম">Interested Program</label>
+        <select>
+          <option data-bn="লিটল চ্যাম্পস (৬–১০)">Little Champs (6–10)</option>
+          <option data-bn="টিন কম্পিটিটিভ (১১–১৭)">Teen Competitive (11–17)</option>
+          <option data-bn="অ্যাডাল্ট সেলফ-ডিফেন্স (১৮+)">Adult Self-Defense (18+)</option>
+          <option data-bn="এখনো নিশ্চিত না">Not sure yet</option>
+        </select>
+      </div>
+      <div class="field"><label data-bn="মেসেজ (ঐচ্ছিক)">Message (optional)</label><textarea rows="3" placeholder="Any questions before your trial class?" data-bn-ph="ট্রায়াল ক্লাসের আগে কোনো প্রশ্ন আছে?"></textarea></div>
+      <button type="button" class="cta-btn submit" data-bn="ট্রায়াল ক্লাসের জন্য অনুরোধ করুন">Request Trial Class</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="fmark">PROSUNTO BISWAS KARATE ACADEMY</div>
+      <div class="foot-links">
+        <a href="#about" data-bn="কোচ">Coach</a>
+        <a href="#programs" data-bn="প্রোগ্রাম">Programs</a>
+        <a href="#gallery" data-bn="গ্যালারি">Gallery</a>
+        <a href="#contact" data-bn="যোগাযোগ">Contact</a>
+      </div>
+    </div>
+    <div class="foot-note" data-bn="© ২০২৬ প্রসন্ত বিশ্বাস কারাতে একাডেমি, রাজশাহী · সাইট বানিয়েছে Sojol">© 2026 Prosunto Biswas Karate Academy, Rajshahi · Develop by Sojol</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var toggleBtn = document.getElementById('langToggle');
+  var lang = 'en';
+
+  // capture original English text/placeholders once
+  document.querySelectorAll('[data-bn]').forEach(function(el){
+    el.setAttribute('data-en', el.textContent);
+  });
+  document.querySelectorAll('[data-bn-ph]').forEach(function(el){
+    el.setAttribute('data-en-ph', el.getAttribute('placeholder'));
+  });
+
+  function setLang(l){
+    lang = l;
+    document.querySelectorAll('[data-bn]').forEach(function(el){
+      el.textContent = l === 'bn' ? el.getAttribute('data-bn') : el.getAttribute('data-en');
+    });
+    document.querySelectorAll('[data-bn-ph]').forEach(function(el){
+      el.setAttribute('placeholder', l === 'bn' ? el.getAttribute('data-bn-ph') : el.getAttribute('data-en-ph'));
+    });
+    document.documentElement.lang = l;
+    toggleBtn.textContent = l === 'bn' ? 'English' : 'বাংলা';
+    toggleBtn.setAttribute('aria-pressed', l === 'bn');
+  }
+
+  toggleBtn.addEventListener('click', function(){
+    setLang(lang === 'en' ? 'bn' : 'en');
+  });
+})();
+
+// ===== Scroll reveal =====
+(function(){
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.rv');
+  if(reduced || !('IntersectionObserver' in window)){
+    els.forEach(function(el){ el.classList.add('in'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        io.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.14, rootMargin:'0px 0px -60px 0px'});
+  els.forEach(function(el){ io.observe(el); });
+})();
+
+// ===== Belt scroll-progress bar =====
+(function(){
+  var bar = document.getElementById('beltProgress');
+  var header = document.getElementById('siteHeader');
+  if(!bar) return;
+  var segs = bar.querySelectorAll('span');
+  function update(){
+    var doc = document.documentElement;
+    var scrollTop = doc.scrollTop || document.body.scrollTop;
+    var height = (doc.scrollHeight - doc.clientHeight) || 1;
+    var pct = Math.min(1, Math.max(0, scrollTop / height));
+    var litCount = Math.round(pct * segs.length);
+    segs.forEach(function(seg, i){
+      seg.classList.toggle('lit', i < litCount);
+    });
+    if(header){ header.classList.toggle('scrolled', scrollTop > 12); }
+  }
+  document.addEventListener('scroll', update, {passive:true});
+  update();
+})();
+
+// ===== Animated stat counters =====
+(function(){
+  var stats = document.querySelectorAll('.hero-stats .num[data-count]');
+  if(!stats.length) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function animate(el){
+    var target = parseFloat(el.getAttribute('data-count'));
+    var suffix = el.getAttribute('data-suffix') || '';
+    var isDecimal = target % 1 !== 0;
+    if(reduced){
+      el.textContent = (isDecimal ? target.toFixed(1) : target) + suffix;
+      return;
+    }
+    var duration = 1400, start = null;
+    function step(ts){
+      if(start === null) start = ts;
+      var progress = Math.min(1, (ts - start) / duration);
+      var eased = 1 - Math.pow(1 - progress, 3);
+      var current = target * eased;
+      el.textContent = (isDecimal ? current.toFixed(1) : Math.round(current)) + suffix;
+      if(progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var started = false;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting && !started){
+        started = true;
+        stats.forEach(animate);
+        io.disconnect();
+      }
+    });
+  }, {threshold:0.4});
+  io.observe(stats[0]);
+})();
+</script>
+
+</body>
+</html>
